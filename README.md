@@ -54,7 +54,7 @@ The header also reuses the official SVG beside the textual name as a reversible 
 
 ## Contact
 
-- LinkedIn: https://www.linkedin.com/in/louishb7/
+- LinkedIn: https://www.linkedin.com/in/hfreitasdev/
 - GitHub: https://github.com/hfreitasdev
 - Email: [henriquefreitasdev@gmail.com](mailto:henriquefreitasdev@gmail.com)
 
