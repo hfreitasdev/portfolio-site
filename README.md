@@ -23,7 +23,7 @@ Self-authored programming learning platform featuring courses, Markdown lessons,
 
 Stack: PNPM Monorepo, TypeScript, React, Vite, Node.js, NestJS, and Tailwind CSS.
 
-- GitHub: https://github.com/louishb7/BunkerCode
+- GitHub: https://github.com/hfreitasdev/BunkerCode
 
 ### Cadisk (Client Project — Freelance)
 
@@ -32,7 +32,7 @@ Operational workflow management system built for a dental prosthesis laboratory 
 Stack: JavaScript, TypeScript, React, Vite, Tailwind CSS, Node.js, NestJS, Prisma, PostgreSQL, and PWA (IndexedDB offline store).
 
 - Live Demo: https://cadisk.vercel.app/
-- GitHub: https://github.com/louishb7/Dental-lab
+- GitHub: https://github.com/hfreitasdev/Dental-lab
 
 ### BunkerMode (Personal Project — Completed Version)
 
@@ -41,7 +41,7 @@ Personal organization application that brings together planning, goals, tasks, f
 Stack: TypeScript, React, Vite, Node.js, NestJS, Prisma, PostgreSQL, and PWA.
 
 - Live Demo: https://bunkermode.henriquefreitas.tech/
-- GitHub: https://github.com/louishb7/TaskSystem-BunkerMode
+- GitHub: https://github.com/hfreitasdev/TaskSystem-BunkerMode
 
 ## Visual Identity
 
@@ -55,7 +55,7 @@ The header also reuses the official SVG beside the textual name as a reversible 
 ## Contact
 
 - LinkedIn: https://www.linkedin.com/in/louishb7/
-- GitHub: https://github.com/louishb7
+- GitHub: https://github.com/hfreitasdev
 - Email: [henriquefreitasdev@gmail.com](mailto:henriquefreitasdev@gmail.com)
 
 ## Idiomas e artigos

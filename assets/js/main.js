@@ -48,13 +48,42 @@ themeToggle?.addEventListener("click", () => {
   );
 });
 
+const mobileDrawerQuery = window.matchMedia("(max-width: 1100px)");
+const inertTargets = [
+  document.querySelector(".skip-link"),
+  document.querySelector(".nav-logo"),
+  document.querySelector(".nav-actions"),
+  document.querySelector("main"),
+  document.querySelector("footer"),
+].filter(Boolean);
+
 function setMenuState(isOpen, returnFocus = false) {
   if (!navMenu || !navToggle) return;
 
-  navMenu.classList.toggle("show-menu", isOpen);
-  navToggle.setAttribute("aria-expanded", String(isOpen));
+  const shouldOpen = isOpen && mobileDrawerQuery.matches;
+  navMenu.classList.toggle("show-menu", shouldOpen);
+  navToggle.setAttribute("aria-expanded", String(shouldOpen));
 
-  if (isOpen) {
+  if (shouldOpen) {
+    navMenu.setAttribute("role", "dialog");
+    navMenu.setAttribute("aria-modal", "true");
+    navMenu.setAttribute(
+      "aria-label",
+      document.documentElement.lang === "en"
+        ? "Navigation menu"
+        : "Menu de navegação",
+    );
+  } else {
+    navMenu.removeAttribute("role");
+    navMenu.removeAttribute("aria-modal");
+    navMenu.removeAttribute("aria-label");
+  }
+
+  inertTargets.forEach((element) => {
+    element.inert = shouldOpen;
+  });
+
+  if (shouldOpen) {
     navClose?.focus();
   } else if (returnFocus) {
     navToggle.focus();
@@ -66,5 +95,29 @@ if (navMenu && navToggle) {
   navClose?.addEventListener("click", () => setMenuState(false, true));
   navLinks.forEach((link) => {
     link.addEventListener("click", () => setMenuState(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navMenu.classList.contains("show-menu")) {
+      setMenuState(false, true);
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!navMenu.classList.contains("show-menu")) return;
+    const target = event.target;
+    if (
+      target instanceof Node &&
+      !navMenu.contains(target) &&
+      !navToggle.contains(target)
+    ) {
+      setMenuState(false, true);
+    }
+  });
+
+  mobileDrawerQuery.addEventListener("change", (event) => {
+    if (!event.matches && navMenu.classList.contains("show-menu")) {
+      setMenuState(false);
+    }
   });
 }
