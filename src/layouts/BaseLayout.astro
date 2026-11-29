@@ -1,0 +1,85 @@
+---
+import "../styles/global.css";
+import {
+  getAlternateLocale,
+  getCanonicalUrl,
+  getTranslations,
+  type Locale,
+} from "../data/i18n";
+
+export interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+}
+
+const { locale, title, description } = Astro.props;
+const t = getTranslations(locale);
+const alternateLocale = getAlternateLocale(locale);
+const alternateT = getTranslations(alternateLocale);
+
+const pageTitle = title ?? t.meta.title;
+const pageDescription = description ?? t.meta.description;
+const canonicalUrl = getCanonicalUrl(locale);
+const ptUrl = getCanonicalUrl("pt");
+const enUrl = getCanonicalUrl("en");
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="/assets/img/favicon.png"
+      type="image/png"
+      sizes="64x64"
+    />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="pt-BR" href={ptUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={ptUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:locale:alternate" content={alternateT.ogLocale} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={t.meta.ogImage} />
+    <meta property="og:image:alt" content={t.meta.ogImageAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={t.meta.ogImage} />
+    <meta name="twitter:image:alt" content={t.meta.ogImageAlt} />
+
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("portfolio-theme");
+          const theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark";
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-bg text-text-primary font-sans antialiased">
+    <a href="#main-content" class="skip-link">{t.a11y.skipToMain}</a>
+    <slot />
+  </body>
+</html>
