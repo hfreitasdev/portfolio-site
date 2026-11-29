@@ -1,0 +1,85 @@
+---
+import {
+  getTranslations,
+  PROFILE_LINKS,
+  type Locale,
+} from "../data/i18n";
+import Icon from "./icons/Icon.astro";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<section
+  id="contact"
+  class="mx-auto max-w-6xl border-t border-border px-5 py-20 lg:py-28"
+>
+  <header class="mb-8 space-y-2">
+    <p
+      class="font-mono text-xs font-medium tracking-[0.16em] uppercase text-text-secondary"
+    >
+      {t.contact.index}
+    </p>
+    <h2
+      class="text-2xl font-semibold tracking-[-0.02em] text-text-primary sm:text-3xl"
+    >
+      {t.contact.title}
+    </h2>
+  </header>
+
+  <div class="space-y-7">
+    <p class="max-w-[54ch] text-base leading-relaxed text-text-secondary sm:text-lg">
+      {t.contact.description}
+    </p>
+
+    <div>
+      <p
+        class="mb-2 font-mono text-xs tracking-[0.12em] uppercase text-text-secondary"
+      >
+        {t.contact.emailLabel}
+      </p>
+      <a
+        href={PROFILE_LINKS.mailto}
+        class="inline-flex min-h-11 max-w-full items-center gap-3 break-all text-xl font-semibold tracking-[-0.02em] text-accent no-underline transition-colors hover:text-text-primary sm:text-3xl"
+      >
+        <Icon name="mail" size={24} class="shrink-0" />
+        <span>{PROFILE_LINKS.email}</span>
+      </a>
+    </div>
+
+    <ul
+      class="m-0 flex list-none flex-wrap items-center gap-6 p-0 font-mono text-xs text-text-secondary"
+    >
+      <li>
+        <a
+          href={PROFILE_LINKS.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t.a11y.socialGithub}
+          class="inline-flex min-h-10 items-center gap-2 text-text-secondary no-underline transition-colors hover:text-accent"
+        >
+          <Icon name="github" size={16} />
+          <span>GitHub</span>
+          <Icon name="arrow-up-right" size={14} />
+        </a>
+      </li>
+      <li>
+        <a
+          href={PROFILE_LINKS.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t.a11y.socialLinkedin}
+          class="inline-flex min-h-10 items-center gap-2 text-text-secondary no-underline transition-colors hover:text-accent"
+        >
+          <Icon name="linkedin" size={16} />
+          <span>LinkedIn</span>
+          <Icon name="arrow-up-right" size={14} />
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>

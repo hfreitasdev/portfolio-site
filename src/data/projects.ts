@@ -19,6 +19,7 @@ export interface ProjectItem {
   id: ProjectId;
   title: string;
   featured: boolean;
+  lightMedia?: boolean;
   image: ImageMetadata;
   stack: readonly string[];
   links: {
@@ -63,6 +64,7 @@ export const projects: readonly ProjectItem[] = [
     id: "cadisk",
     title: "Cadisk",
     featured: false,
+    lightMedia: true,
     image: cadiskCover,
     stack: ["Full Stack", "React", "Node.js", "PostgreSQL", "PWA"],
     links: {

@@ -1,0 +1,207 @@
+---
+import { Image } from "astro:assets";
+import { getTranslations, type Locale } from "../data/i18n";
+import {
+  getFeaturedProject,
+  getSecondaryProjects,
+} from "../data/projects";
+import Icon from "./icons/Icon.astro";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const featured = getFeaturedProject();
+const featuredContent = featured.content[locale];
+const secondary = getSecondaryProjects();
+---
+
+<section
+  id="projects"
+  class="mx-auto max-w-6xl border-t border-border px-5 py-20 lg:py-28"
+>
+  <header class="mb-12 space-y-2 lg:mb-16">
+    <p
+      class="font-mono text-xs font-medium tracking-[0.16em] uppercase text-text-secondary"
+    >
+      {t.projects.index}
+    </p>
+    <h2
+      class="text-2xl font-semibold tracking-[-0.02em] text-text-primary sm:text-3xl"
+    >
+      {t.projects.title}
+    </h2>
+  </header>
+
+  <article
+    id="bunkercode"
+    class="grid gap-8 border-b border-border pb-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-12 lg:pb-20"
+  >
+    <div class="project-media overflow-hidden rounded-[2px] border border-border bg-bg-deep">
+      <Image
+        src={featured.image}
+        alt={featuredContent.alt}
+        widths={[480, 760, 1080]}
+        sizes="(min-width: 1024px) 54vw, 94vw"
+        quality={82}
+        loading="lazy"
+        decoding="async"
+        class="block h-auto w-full"
+      />
+    </div>
+
+    <div class="space-y-4">
+      <p class="font-mono text-xs tracking-[0.12em] uppercase">
+        <span class="font-medium text-accent">{featuredContent.eyebrow}</span>
+        <span aria-hidden="true" class="mx-2 text-border-strong">/</span>
+        <span class="text-text-secondary">{featuredContent.status}</span>
+      </p>
+
+      <h3
+        class="text-2xl font-semibold tracking-[-0.02em] text-text-primary sm:text-3xl"
+      >
+        {featured.title}
+      </h3>
+
+      <p class="max-w-[54ch] text-base leading-relaxed text-text-secondary">
+        {featuredContent.description}
+      </p>
+
+      <p class="font-mono text-xs leading-relaxed text-text-secondary">
+        {featuredContent.stackLine}
+      </p>
+
+      <div class="pt-2">
+        <a
+          href={featured.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center gap-2 border-b border-accent pb-1 font-mono text-xs font-medium text-accent no-underline transition-colors hover:border-text-primary hover:text-text-primary"
+        >
+          <span>{featuredContent.primaryCtaLabel ?? t.projects.github}</span>
+          <span class="sr-only"> — {featured.title}</span>
+          <Icon name="arrow-up-right" size={15} />
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <div class="pt-12 lg:pt-16">
+    <h3
+      class="mb-4 font-mono text-xs font-medium tracking-[0.16em] uppercase text-text-secondary"
+    >
+      {t.projects.othersHeading}
+    </h3>
+
+    <div class="divide-y divide-border">
+      {
+        secondary.map((project) => {
+          const content = project.content[locale];
+          return (
+            <article class="grid gap-7 py-10 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:items-center lg:gap-12 lg:py-14">
+              <div
+                class:list={[
+                  "project-media overflow-hidden rounded-[2px] border border-border bg-bg-deep",
+                  project.lightMedia && "project-media--light",
+                ]}
+              >
+                <Image
+                  src={project.image}
+                  alt={content.alt}
+                  widths={[420, 680, 960]}
+                  sizes="(min-width: 1024px) 42vw, 94vw"
+                  quality={80}
+                  loading="lazy"
+                  decoding="async"
+                  class="project-media-img block h-auto w-full"
+                />
+              </div>
+
+              <div class="space-y-3.5">
+                <p class="font-mono text-xs tracking-[0.12em] uppercase">
+                  <span class="font-medium text-accent">{content.eyebrow}</span>
+                  <span aria-hidden="true" class="mx-2 text-border-strong">/</span>
+                  <span class="text-text-secondary">{content.status}</span>
+                </p>
+
+                <h4 class="text-xl font-semibold tracking-[-0.015em] text-text-primary sm:text-2xl">
+                  {project.title}
+                </h4>
+
+                <p class="max-w-[56ch] text-base leading-relaxed text-text-secondary">
+                  {content.description}
+                </p>
+
+                <p class="font-mono text-xs leading-relaxed text-text-secondary">
+                  {content.stackLine}
+                </p>
+
+                <div class="flex flex-wrap items-center gap-6 pt-2 font-mono text-xs">
+                  {project.links.liveDemo && (
+                    <a
+                      href={project.links.liveDemo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-10 items-center gap-1.5 border-b border-accent pb-0.5 font-medium text-accent no-underline transition-colors hover:border-text-primary hover:text-text-primary"
+                    >
+                      <span>{t.projects.liveDemo}</span>
+                      <span class="sr-only"> — {project.title}</span>
+                      <Icon name="arrow-up-right" size={14} />
+                    </a>
+                  )}
+
+                  <a
+                    href={project.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-10 items-center gap-1.5 text-text-secondary no-underline transition-colors hover:text-text-primary"
+                  >
+                    <Icon name="github" size={15} />
+                    <span>{t.projects.github}</span>
+                    <span class="sr-only"> — {project.title}</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .project-media--light {
+    position: relative;
+  }
+
+  .project-media--light::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      110% 100% at 50% 50%,
+      transparent 58%,
+      rgba(12, 12, 14, 0.34) 100%
+    );
+    transition: opacity 220ms ease;
+  }
+
+  .project-media--light .project-media-img {
+    filter: brightness(0.86) contrast(1.04) saturate(0.94);
+    transition: filter 220ms ease;
+  }
+
+  .project-media--light:hover .project-media-img,
+  .project-media--light:focus-within .project-media-img {
+    filter: brightness(0.96) contrast(1.02) saturate(1);
+  }
+
+  .project-media--light:hover::after,
+  .project-media--light:focus-within::after {
+    opacity: 0.45;
+  }
+</style>

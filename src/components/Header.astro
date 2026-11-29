@@ -1,0 +1,311 @@
+---
+import { getTranslations, type Locale } from "../data/i18n";
+import Icon from "./icons/Icon.astro";
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<header
+  data-page-shell
+  class="sticky top-0 z-40 h-16 border-b border-border bg-bg/75 backdrop-blur-md"
+>
+  <div
+    class="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-5"
+  >
+    <a
+      href={t.path}
+      class="inline-flex min-h-10 items-center gap-2 whitespace-nowrap text-sm font-semibold tracking-tight text-text-primary no-underline transition-colors hover:text-accent sm:gap-2.5 sm:text-base"
+    >
+      <img
+        src="/assets/img/favicon.svg"
+        width="24"
+        height="24"
+        alt=""
+        aria-hidden="true"
+        class="h-6 w-6 shrink-0"
+      />
+      <span>Henrique Freitas</span>
+    </a>
+
+    <div class="hidden items-center gap-8 lg:flex">
+      <nav aria-label={t.a11y.primaryNav}>
+        <ul class="m-0 flex list-none items-center gap-7 p-0 text-sm">
+          {
+            t.nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="inline-flex min-h-10 items-center text-text-secondary no-underline transition-colors hover:text-text-primary"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div
+        role="group"
+        aria-label={t.a11y.languageLabel}
+        class="inline-flex items-center gap-1 border-l border-border pl-6 font-mono text-xs"
+      >
+        <a
+          href="/"
+          lang="pt-BR"
+          aria-current={locale === "pt" ? "page" : undefined}
+          class:list={[
+            "inline-flex min-h-8 min-w-8 items-center justify-center px-1.5 no-underline transition-colors",
+            locale === "pt"
+              ? "font-medium text-accent"
+              : "text-text-secondary hover:text-text-primary",
+          ]}
+        >
+          PT
+        </a>
+        <span aria-hidden="true" class="text-border-strong">/</span>
+        <a
+          href="/en/"
+          lang="en"
+          aria-current={locale === "en" ? "page" : undefined}
+          class:list={[
+            "inline-flex min-h-8 min-w-8 items-center justify-center px-1.5 no-underline transition-colors",
+            locale === "en"
+              ? "font-medium text-accent"
+              : "text-text-secondary hover:text-text-primary",
+          ]}
+        >
+          EN
+        </a>
+      </div>
+    </div>
+
+    <div class="flex shrink-0 items-center gap-2 lg:hidden">
+      <div
+        role="group"
+        aria-label={t.a11y.languageLabel}
+        class="inline-flex items-center gap-0.5 font-mono text-xs"
+      >
+        <a
+          href="/"
+          lang="pt-BR"
+          aria-current={locale === "pt" ? "page" : undefined}
+          class:list={[
+            "inline-flex min-h-10 min-w-7 items-center justify-center px-1 no-underline transition-colors sm:min-w-9 sm:px-1.5",
+            locale === "pt"
+              ? "font-medium text-accent"
+              : "text-text-secondary hover:text-text-primary",
+          ]}
+        >
+          PT
+        </a>
+        <span aria-hidden="true" class="text-border-strong">/</span>
+        <a
+          href="/en/"
+          lang="en"
+          aria-current={locale === "en" ? "page" : undefined}
+          class:list={[
+            "inline-flex min-h-10 min-w-7 items-center justify-center px-1 no-underline transition-colors sm:min-w-9 sm:px-1.5",
+            locale === "en"
+              ? "font-medium text-accent"
+              : "text-text-secondary hover:text-text-primary",
+          ]}
+        >
+          EN
+        </a>
+      </div>
+
+      <button
+        type="button"
+        data-drawer-open
+        aria-label={t.a11y.openMenu}
+        aria-controls="mobile-drawer"
+        aria-expanded="false"
+        class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center border border-border bg-transparent text-text-primary transition-colors hover:border-accent hover:text-accent"
+      >
+        <Icon name="menu" size={20} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  id="mobile-drawer"
+  data-drawer-root
+  data-drawer-label={t.a11y.drawerLabel}
+  hidden
+  class="drawer-root fixed inset-0 z-50 lg:hidden"
+>
+  <div
+    data-drawer-backdrop
+    class="absolute inset-0 bg-bg-deep/80 backdrop-blur-sm"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div
+    data-drawer-panel
+    class="relative ml-auto flex h-full w-full max-w-xs flex-col border-l border-border bg-bg px-6 py-5"
+  >
+    <div
+      class="flex h-11 items-center justify-between border-b border-border pb-4"
+    >
+      <span
+        class="font-mono text-xs tracking-[0.14em] uppercase text-text-secondary"
+      >
+        {t.a11y.drawerLabel}
+      </span>
+      <button
+        type="button"
+        data-drawer-close
+        aria-label={t.a11y.closeMenu}
+        class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center border border-border bg-transparent text-text-primary transition-colors hover:border-accent hover:text-accent"
+      >
+        <Icon name="close" size={20} />
+      </button>
+    </div>
+
+    <nav aria-label={t.a11y.primaryNav} class="mt-6 flex-1">
+      <ul class="m-0 flex list-none flex-col divide-y divide-border p-0">
+        {
+          t.nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-drawer-link
+                class="flex min-h-12 items-center text-lg font-medium text-text-primary no-underline transition-colors hover:text-accent"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div
+      class="border-t border-border pt-5 font-mono text-xs text-text-secondary"
+    >
+      <div
+        role="group"
+        aria-label={t.a11y.languageLabel}
+        class="inline-flex items-center gap-2"
+      >
+        <a
+          href="/"
+          lang="pt-BR"
+          aria-current={locale === "pt" ? "page" : undefined}
+          class:list={[
+            "inline-flex min-h-10 min-w-10 items-center justify-center border px-2.5 no-underline transition-colors",
+            locale === "pt"
+              ? "border-accent text-accent"
+              : "border-border text-text-secondary hover:border-border-strong hover:text-text-primary",
+          ]}
+        >
+          PT
+        </a>
+        <a
+          href="/en/"
+          lang="en"
+          aria-current={locale === "en" ? "page" : undefined}
+          class:list={[
+            "inline-flex min-h-10 min-w-10 items-center justify-center border px-2.5 no-underline transition-colors",
+            locale === "en"
+              ? "border-accent text-accent"
+              : "border-border text-text-secondary hover:border-border-strong hover:text-text-primary",
+          ]}
+        >
+          EN
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  :global(html.drawer-open) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  const openButton = document.querySelector<HTMLButtonElement>("[data-drawer-open]");
+  const drawerRoot = document.querySelector<HTMLElement>("[data-drawer-root]");
+  const closeButton = drawerRoot?.querySelector<HTMLButtonElement>("[data-drawer-close]");
+  const backdrop = drawerRoot?.querySelector<HTMLElement>("[data-drawer-backdrop]");
+  const drawerLinks = drawerRoot?.querySelectorAll<HTMLAnchorElement>("[data-drawer-link]") ?? [];
+  const desktopQuery = window.matchMedia("(min-width: 1024px)");
+
+  let isOpen = false;
+
+  function setPageShellInert(inert: boolean) {
+    document.querySelectorAll<HTMLElement>("[data-page-shell]").forEach((element) => {
+      element.inert = inert;
+    });
+  }
+
+  function closeDrawer(returnFocus = false) {
+    if (!drawerRoot || !openButton || !isOpen) return;
+    isOpen = false;
+    drawerRoot.hidden = true;
+    drawerRoot.removeAttribute("role");
+    drawerRoot.removeAttribute("aria-modal");
+    drawerRoot.removeAttribute("aria-label");
+    openButton.setAttribute("aria-expanded", "false");
+    document.documentElement.classList.remove("drawer-open");
+    setPageShellInert(false);
+
+    if (returnFocus && !desktopQuery.matches) {
+      openButton.focus();
+    }
+  }
+
+  function openDrawer() {
+    if (!drawerRoot || !openButton || desktopQuery.matches || isOpen) return;
+    isOpen = true;
+    drawerRoot.hidden = false;
+    drawerRoot.setAttribute("role", "dialog");
+    drawerRoot.setAttribute("aria-modal", "true");
+    drawerRoot.setAttribute(
+      "aria-label",
+      drawerRoot.dataset.drawerLabel ?? "Navigation menu",
+    );
+    openButton.setAttribute("aria-expanded", "true");
+    document.documentElement.classList.add("drawer-open");
+    setPageShellInert(true);
+    closeButton?.focus();
+  }
+
+  openButton?.addEventListener("click", () => {
+    if (isOpen) {
+      closeDrawer(true);
+    } else {
+      openDrawer();
+    }
+  });
+
+  closeButton?.addEventListener("click", () => closeDrawer(true));
+  backdrop?.addEventListener("click", () => closeDrawer(true));
+
+  drawerLinks.forEach((link) => {
+    link.addEventListener("click", () => closeDrawer(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen) {
+      event.preventDefault();
+      closeDrawer(true);
+    }
+  });
+
+  desktopQuery.addEventListener("change", (event) => {
+    if (event.matches && isOpen) {
+      closeDrawer(false);
+    }
+  });
+</script>
