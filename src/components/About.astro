@@ -1,10 +1,12 @@
 ---
 import {
+  CORE_STACK,
   getTranslations,
   PROFILE_LINKS,
   type Locale,
 } from "../data/i18n";
 import Icon from "./icons/Icon.astro";
+import TechIcon from "./icons/TechIcon.astro";
 
 export interface Props {
   locale: Locale;
@@ -18,14 +20,9 @@ const t = getTranslations(locale);
   id="about"
   class="mx-auto max-w-6xl border-t border-border px-5 py-20 lg:py-28"
 >
-  <header class="mb-12 space-y-2">
-    <p
-      class="font-mono text-xs font-medium tracking-[0.16em] uppercase text-text-secondary"
-    >
-      {t.about.index}
-    </p>
+  <header class="mb-8 lg:mb-10">
     <h2
-      class="text-2xl font-semibold tracking-[-0.02em] text-text-primary sm:text-3xl"
+      class="text-3xl font-semibold tracking-[-0.025em] text-text-primary sm:text-4xl"
     >
       {t.about.title}
     </h2>
@@ -62,20 +59,24 @@ const t = getTranslations(locale);
         {t.about.stackHeading}
       </h3>
 
-      <dl class="m-0 border-y border-border divide-y divide-border">
+      <ul
+        class="m-0 grid list-none grid-cols-2 gap-x-6 border-t border-border p-0"
+      >
         {
-          t.about.stack.map((row) => (
-            <div class="grid gap-1.5 py-4 sm:grid-cols-[150px_minmax(0,1fr)] sm:items-baseline sm:gap-4">
-              <dt class="font-mono text-xs font-medium uppercase tracking-[0.08em] text-accent">
-                {row.label}
-              </dt>
-              <dd class="m-0 font-mono text-xs leading-relaxed text-text-primary">
-                {row.items.join(" · ")}
-              </dd>
-            </div>
+          CORE_STACK.map((tech) => (
+            <li class="group flex items-center gap-3 border-b border-border/80 py-3.5">
+              <TechIcon
+                name={tech.id}
+                size={18}
+                class="shrink-0 text-text-secondary transition-colors group-hover:text-accent"
+              />
+              <span class="font-mono text-xs text-text-primary sm:text-sm">
+                {tech.label}
+              </span>
+            </li>
           ))
         }
-      </dl>
+      </ul>
     </div>
   </div>
 </section>

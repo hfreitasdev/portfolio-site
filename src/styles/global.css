@@ -26,6 +26,12 @@
   --ghost-opacity: 0.10;
 }
 
+@media (min-width: 1024px) {
+  :root {
+    --ghost-opacity: 0.15;
+  }
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-deep: var(--bg-deep);
@@ -156,7 +162,7 @@
 }
 
 .atmosphere-grain {
-  opacity: 0.04;
+  opacity: 0.03;
   mix-blend-mode: overlay;
 }
 

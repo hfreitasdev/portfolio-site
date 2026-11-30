@@ -18,11 +18,31 @@ export interface NavItem {
   label: string;
 }
 
-export interface StackRow {
-  id: "backend" | "product" | "tools";
+export type TechIconName =
+  | "typescript"
+  | "nodejs"
+  | "nestjs"
+  | "postgresql"
+  | "prisma"
+  | "react"
+  | "git"
+  | "linux";
+
+export interface CoreStackItem {
+  id: TechIconName;
   label: string;
-  items: readonly string[];
 }
+
+export const CORE_STACK: readonly CoreStackItem[] = [
+  { id: "typescript", label: "TypeScript" },
+  { id: "nodejs", label: "Node.js" },
+  { id: "nestjs", label: "NestJS" },
+  { id: "postgresql", label: "PostgreSQL" },
+  { id: "prisma", label: "Prisma" },
+  { id: "react", label: "React" },
+  { id: "git", label: "Git" },
+  { id: "linux", label: "Linux" },
+] as const;
 
 export interface SiteTranslations {
   htmlLang: "pt-BR" | "en";
@@ -49,7 +69,6 @@ export interface SiteTranslations {
   };
   nav: readonly NavItem[];
   hero: {
-    kicker: string;
     headline: string;
     primaryCta: string;
     buildingPrefix: string;
@@ -58,22 +77,18 @@ export interface SiteTranslations {
     portraitAlt: string;
   };
   projects: {
-    index: string;
     title: string;
     othersHeading: string;
     liveDemo: string;
     github: string;
   };
   about: {
-    index: string;
     title: string;
     paragraphs: readonly string[];
     downloadCv: string;
     stackHeading: string;
-    stack: readonly StackRow[];
   };
   contact: {
-    index: string;
     title: string;
     description: string;
     emailLabel: string;
@@ -117,7 +132,6 @@ export const translations: Record<Locale, SiteTranslations> = {
       { id: "contact", href: "#contact", label: "Contato" },
     ],
     hero: {
-      kicker: "BACKEND & PRODUTO · TS / NODE / NESTJS",
       headline: "Henrique Freitas",
       primaryCta: "Ver projetos",
       buildingPrefix: "Em construção:",
@@ -126,48 +140,21 @@ export const translations: Record<Locale, SiteTranslations> = {
       portraitAlt: "Retrato monocromático de Henrique Freitas",
     },
     projects: {
-      index: "01 / PROJETOS",
       title: "Projetos",
       othersHeading: "Outros trabalhos",
       liveDemo: "Ver demonstração",
       github: "GitHub",
     },
     about: {
-      index: "02 / SOBRE",
       title: "Sobre",
       paragraphs: [
-        "Estudante de Análise e Desenvolvimento de Sistemas com base forte em backend — TypeScript, Node.js, NestJS e PostgreSQL. Quando o projeto pede, sigo até a interface e a entrega final para não deixar produto pela metade.",
+        "Estudante de Análise e Desenvolvimento de Sistemas com foco em engenharia de software backend. Tenho interesse em arquitetura de sistemas, bancos de dados e desenvolvimento de produtos digitais, da concepção à entrega.",
         "Antes disso, trabalhei com suporte técnico em um provedor de internet, diagnosticando e resolvendo problemas de conexão tanto remotamente quanto presencialmente no local. Essa rotina me ensinou a investigar a causa-raiz de forma sistemática antes de tirar conclusões, algo que orienta como construo e depuro software hoje.",
       ],
       downloadCv: "Baixar currículo (PDF)",
-      stackHeading: "Stack & Ambiente",
-      stack: [
-        {
-          id: "backend",
-          label: "Backend",
-          items: [
-            "TypeScript",
-            "Node.js",
-            "NestJS",
-            "PostgreSQL",
-            "Prisma",
-            "REST APIs",
-          ],
-        },
-        {
-          id: "product",
-          label: "Produto / Front",
-          items: ["React", "Astro", "Tailwind CSS", "PWA / IndexedDB"],
-        },
-        {
-          id: "tools",
-          label: "Ferramentas",
-          items: ["Git / GitHub", "Linux / CLI", "PNPM"],
-        },
-      ],
+      stackHeading: "Stack principal",
     },
     contact: {
-      index: "03 / CONTATO",
       title: "Contato",
       description:
         "Aberto a oportunidades e conversas sobre desenvolvimento backend e produto.",
@@ -208,7 +195,6 @@ export const translations: Record<Locale, SiteTranslations> = {
       { id: "contact", href: "#contact", label: "Contact" },
     ],
     hero: {
-      kicker: "BACKEND & PRODUCT · TS / NODE / NESTJS",
       headline: "Henrique Freitas",
       primaryCta: "View projects",
       buildingPrefix: "Building:",
@@ -217,48 +203,21 @@ export const translations: Record<Locale, SiteTranslations> = {
       portraitAlt: "Monochrome portrait of Henrique Freitas",
     },
     projects: {
-      index: "01 / PROJECTS",
       title: "Projects",
       othersHeading: "Other work",
       liveDemo: "Live Demo",
       github: "GitHub",
     },
     about: {
-      index: "02 / ABOUT",
       title: "About",
       paragraphs: [
-        "Systems Analysis and Development student with a strong backend foundation — TypeScript, Node.js, NestJS, and PostgreSQL. When a project calls for it, I carry the work through the interface and final delivery rather than leaving a product half-built.",
+        "Systems Analysis and Development student focused on backend software engineering. Interested in systems architecture, databases, and building digital products from conception to delivery.",
         "Before that, I worked in technical support for an internet provider, diagnosing and resolving connectivity issues both remotely and on-site. That routine taught me to investigate root causes systematically before jumping to conclusions, which guides how I build and debug software today.",
       ],
       downloadCv: "Download CV (PDF)",
-      stackHeading: "Stack & Environment",
-      stack: [
-        {
-          id: "backend",
-          label: "Backend",
-          items: [
-            "TypeScript",
-            "Node.js",
-            "NestJS",
-            "PostgreSQL",
-            "Prisma",
-            "REST APIs",
-          ],
-        },
-        {
-          id: "product",
-          label: "Product / Front",
-          items: ["React", "Astro", "Tailwind CSS", "PWA / IndexedDB"],
-        },
-        {
-          id: "tools",
-          label: "Tools",
-          items: ["Git / GitHub", "Linux / CLI", "PNPM"],
-        },
-      ],
+      stackHeading: "Core Stack",
     },
     contact: {
-      index: "03 / CONTACT",
       title: "Contact",
       description:
         "Open to opportunities and conversations about backend and product development.",
