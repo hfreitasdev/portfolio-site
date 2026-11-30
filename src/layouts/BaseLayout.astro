@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import ghostArt from "../assets/images/ghost.png";
 import "../styles/global.css";
 import {
   getAlternateLocale,
@@ -67,6 +69,21 @@ const enUrl = getCanonicalUrl("en");
       aria-hidden="true"
     >
       <div class="atmosphere-mist absolute inset-0"></div>
+      <div
+        class="atmosphere-ghost absolute inset-0 flex items-center justify-center"
+        aria-hidden="true"
+      >
+        <Image
+          src={ghostArt}
+          alt=""
+          widths={[420, 680, 960]}
+          sizes="(min-width: 1024px) 620px, 92vw"
+          quality={86}
+          loading="eager"
+          decoding="async"
+          class="atmosphere-ghost-img"
+        />
+      </div>
       <svg
         class="atmosphere-grain absolute inset-0 h-full w-full"
         aria-hidden="true"

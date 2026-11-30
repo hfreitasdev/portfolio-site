@@ -23,6 +23,7 @@
   --text-muted: #767780;
   --accent: #e8b04b;
   --accent-soft: rgba(232, 176, 75, 0.14);
+  --ghost-opacity: 0.10;
 }
 
 @theme inline {
@@ -103,6 +104,55 @@
       rgba(198, 202, 214, 0.02) 0%,
       transparent 72%
     );
+}
+
+.atmosphere-ghost-img {
+  display: block;
+  height: min(68svh, 580px);
+  width: auto;
+  max-width: 96vw;
+  object-fit: contain;
+  opacity: var(--ghost-opacity);
+  mix-blend-mode: lighten;
+  -webkit-mask-image:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 10%,
+      #000 90%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to right,
+      transparent 0%,
+      #000 10%,
+      #000 90%,
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 10%,
+      #000 90%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to right,
+      transparent 0%,
+      #000 10%,
+      #000 90%,
+      transparent 100%
+    );
+  mask-composite: intersect;
+}
+
+@media (min-width: 768px) {
+  .atmosphere-ghost-img {
+    height: min(86svh, 860px);
+    max-width: 92vw;
+  }
 }
 
 .atmosphere-grain {
