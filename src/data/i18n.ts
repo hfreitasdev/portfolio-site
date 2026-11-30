@@ -117,7 +117,7 @@ export const translations: Record<Locale, SiteTranslations> = {
       { id: "contact", href: "#contact", label: "Contato" },
     ],
     hero: {
-      kicker: "HENRIQUE FREITAS · BACKEND & PRODUTO · TS / NODE / NESTJS",
+      kicker: "BACKEND & PRODUTO · TS / NODE / NESTJS",
       headline: "Henrique Freitas",
       primaryCta: "Ver projetos",
       buildingPrefix: "Em construção:",
@@ -208,7 +208,7 @@ export const translations: Record<Locale, SiteTranslations> = {
       { id: "contact", href: "#contact", label: "Contact" },
     ],
     hero: {
-      kicker: "HENRIQUE FREITAS · BACKEND & PRODUCT · TS / NODE / NESTJS",
+      kicker: "BACKEND & PRODUCT · TS / NODE / NESTJS",
       headline: "Henrique Freitas",
       primaryCta: "View projects",
       buildingPrefix: "Building:",

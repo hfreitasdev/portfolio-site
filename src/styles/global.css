@@ -14,8 +14,8 @@
 
 :root {
   color-scheme: dark;
-  --bg: #0c0c0e;
-  --bg-deep: #060608;
+  --bg: #07080a;
+  --bg-deep: #030304;
   --border: rgba(242, 241, 236, 0.11);
   --border-strong: rgba(242, 241, 236, 0.22);
   --text-primary: #f2f1ec;
@@ -73,25 +73,19 @@
 .atmosphere-canvas {
   background:
     radial-gradient(
-      62% 48% at 24% 26%,
-      rgba(226, 228, 236, 0.065) 0%,
-      rgba(170, 174, 188, 0.028) 38%,
+      64% 48% at 24% 24%,
+      rgba(218, 222, 232, 0.045) 0%,
+      rgba(164, 170, 184, 0.02) 40%,
       transparent 74%
     ),
     radial-gradient(
-      46% 36% at 14% 12%,
-      rgba(232, 176, 75, 0.05) 0%,
-      rgba(232, 176, 75, 0.015) 45%,
-      transparent 76%
-    ),
-    radial-gradient(
-      52% 44% at 86% 64%,
-      rgba(204, 206, 216, 0.032) 0%,
+      52% 44% at 84% 62%,
+      rgba(196, 200, 212, 0.026) 0%,
       transparent 72%
     ),
     radial-gradient(
       115% 88% at 50% 100%,
-      rgba(6, 6, 8, 0.72) 0%,
+      rgba(3, 3, 4, 0.78) 0%,
       transparent 62%
     ),
     var(--bg);
@@ -100,13 +94,13 @@
 .atmosphere-mist {
   background:
     radial-gradient(
-      42% 32% at 30% 34%,
-      rgba(242, 241, 236, 0.04) 0%,
+      44% 34% at 30% 34%,
+      rgba(232, 234, 240, 0.03) 0%,
       transparent 70%
     ),
     radial-gradient(
-      34% 28% at 68% 18%,
-      rgba(232, 176, 75, 0.025) 0%,
+      38% 30% at 72% 20%,
+      rgba(198, 202, 214, 0.02) 0%,
       transparent 72%
     );
 }
