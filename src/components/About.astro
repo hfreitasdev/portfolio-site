@@ -3,6 +3,7 @@ import {
   CORE_STACK,
   getTranslations,
   PROFILE_LINKS,
+  TOOLS_ENV,
   type Locale,
 } from "../data/i18n";
 import Icon from "./icons/Icon.astro";
@@ -77,6 +78,32 @@ const t = getTranslations(locale);
           ))
         }
       </ul>
+
+      <div class="space-y-3 pt-6">
+        <h3
+          class="font-mono text-xs font-medium tracking-[0.16em] uppercase text-text-secondary"
+        >
+          {t.about.toolsHeading}
+        </h3>
+        <ul
+          class="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-border p-0 pt-3.5"
+        >
+          {
+            TOOLS_ENV.map((tool) => (
+              <li class="group flex items-center gap-2">
+                <TechIcon
+                  name={tool.id}
+                  size={15}
+                  class="shrink-0 text-text-secondary transition-colors group-hover:text-accent"
+                />
+                <span class="font-mono text-xs text-text-secondary transition-colors group-hover:text-text-primary">
+                  {tool.label}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </div>
 </section>

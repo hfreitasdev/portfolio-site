@@ -24,7 +24,6 @@ export type TechIconName =
   | "nestjs"
   | "postgresql"
   | "prisma"
-  | "react"
   | "git"
   | "linux";
 
@@ -38,8 +37,10 @@ export const CORE_STACK: readonly CoreStackItem[] = [
   { id: "nodejs", label: "Node.js" },
   { id: "nestjs", label: "NestJS" },
   { id: "postgresql", label: "PostgreSQL" },
+] as const;
+
+export const TOOLS_ENV: readonly CoreStackItem[] = [
   { id: "prisma", label: "Prisma" },
-  { id: "react", label: "React" },
   { id: "git", label: "Git" },
   { id: "linux", label: "Linux" },
 ] as const;
@@ -70,7 +71,6 @@ export interface SiteTranslations {
   nav: readonly NavItem[];
   hero: {
     headline: string;
-    primaryCta: string;
     buildingPrefix: string;
     buildingName: string;
     cvShort: string;
@@ -87,6 +87,7 @@ export interface SiteTranslations {
     paragraphs: readonly string[];
     downloadCv: string;
     stackHeading: string;
+    toolsHeading: string;
   };
   contact: {
     title: string;
@@ -133,7 +134,6 @@ export const translations: Record<Locale, SiteTranslations> = {
     ],
     hero: {
       headline: "Henrique Freitas",
-      primaryCta: "Ver projetos",
       buildingPrefix: "Em construção:",
       buildingName: "BunkerCode",
       cvShort: "Currículo (PDF)",
@@ -153,6 +153,7 @@ export const translations: Record<Locale, SiteTranslations> = {
       ],
       downloadCv: "Baixar currículo (PDF)",
       stackHeading: "Stack principal",
+      toolsHeading: "Ambiente & Ferramentas",
     },
     contact: {
       title: "Contato",
@@ -196,7 +197,6 @@ export const translations: Record<Locale, SiteTranslations> = {
     ],
     hero: {
       headline: "Henrique Freitas",
-      primaryCta: "View projects",
       buildingPrefix: "Building:",
       buildingName: "BunkerCode",
       cvShort: "CV (PDF)",
@@ -216,6 +216,7 @@ export const translations: Record<Locale, SiteTranslations> = {
       ],
       downloadCv: "Download CV (PDF)",
       stackHeading: "Core Stack",
+      toolsHeading: "Tools & Environment",
     },
     contact: {
       title: "Contact",

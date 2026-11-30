@@ -60,7 +60,7 @@ export const heroQA: Record<Locale, readonly HeroQAItem[]> = {
       id: "beyond-coding",
       question: "Beyond coding?",
       answer:
-        "I write stories. TypeScript isn't my only tool for building worlds — though fictional ones also give me architecture headaches.",
+        "I write stories. TypeScript isn't my only tool for building worlds, though fictional ones also give me architecture headaches.",
     },
     {
       id: "good-listener",
