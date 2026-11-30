@@ -50,7 +50,7 @@ Personal organization application bringing together planning, goals, tasks, and 
 
 - `public/assets/img/favicon.svg` & `public/assets/img/favicon.png`: Mountain + bunker emblem shared across portfolio projects.
 - `public/assets/pdf/HenriqueFreitasCV.pdf`: Downloadable CV.
-- `src/assets/images/`: Source artwork (`abyss.png`, `ghost.png`, `myself.png`, `myself-cutout.png`) and active project covers (`bunkercode-promotional-cover.webp`, `cadisk-cover.png`, `bunkermode-cover.png`), optimized at build time via `astro:assets`.
+- `src/assets/images/`: Source artwork (`abyss.png`, `ghost.png`, `myself.png`, `myself-cutout.png`) and active project covers (`bunkercode-screen.png`, `cadisk-screen.png`, `bunkermode-screen.png`), optimized at build time via `astro:assets`.
 
 ## Contact
 

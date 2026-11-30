@@ -78,7 +78,6 @@ export interface SiteTranslations {
   };
   projects: {
     title: string;
-    othersHeading: string;
     liveDemo: string;
     github: string;
   };
@@ -141,7 +140,6 @@ export const translations: Record<Locale, SiteTranslations> = {
     },
     projects: {
       title: "Projetos",
-      othersHeading: "Outros trabalhos",
       liveDemo: "Ver demonstração",
       github: "GitHub",
     },
@@ -204,7 +202,6 @@ export const translations: Record<Locale, SiteTranslations> = {
     },
     projects: {
       title: "Projects",
-      othersHeading: "Other work",
       liveDemo: "Live Demo",
       github: "GitHub",
     },
