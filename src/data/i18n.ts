@@ -106,11 +106,11 @@ export const translations: Record<Locale, SiteTranslations> = {
     ogLocale: "pt_BR",
     path: "/",
     meta: {
-      title: "Henrique Freitas | Desenvolvedor com foco em Backend",
+      title: "Henrique Freitas | Fullstack & Agentes de IA",
       description:
-        "Portfólio de Henrique Freitas, estudante de Análise e Desenvolvimento de Sistemas com foco em backend, TypeScript, Node.js e NestJS.",
+        "Portfólio de Henrique Freitas. Desenvolvimento fullstack, arquitetura de software, bancos de dados e produtos digitais com agentes de IA.",
       ogImage: OG_IMAGE_URL,
-      ogImageAlt: "Henrique Freitas — Desenvolvedor com foco em Backend",
+      ogImageAlt: "Retrato monocromático de Henrique Freitas com seu nome ao lado",
     },
     a11y: {
       skipToMain: "Ir para o conteúdo principal",
@@ -146,7 +146,7 @@ export const translations: Record<Locale, SiteTranslations> = {
     about: {
       title: "Sobre",
       paragraphs: [
-        "Estudante de Análise e Desenvolvimento de Sistemas com foco em engenharia de software backend. Tenho interesse em arquitetura de sistemas, bancos de dados e desenvolvimento de produtos digitais, da concepção à entrega.",
+        "Estudante de Análise e Desenvolvimento de Sistemas focado em desenvolvimento fullstack e construção de software com agentes de IA. Projeto e entrego produtos digitais de ponta a ponta, unindo arquitetura de sistemas, bancos de dados e interfaces reais.",
         "Antes disso, trabalhei com suporte técnico em um provedor de internet, diagnosticando e resolvendo problemas de conexão tanto remotamente quanto presencialmente no local. Essa rotina me ensinou a investigar a causa-raiz de forma sistemática antes de tirar conclusões, algo que orienta como construo e depuro software hoje.",
       ],
       downloadCv: "Baixar currículo (PDF)",
@@ -156,11 +156,11 @@ export const translations: Record<Locale, SiteTranslations> = {
     contact: {
       title: "Contato",
       description:
-        "Aberto a oportunidades e conversas sobre desenvolvimento backend e produto.",
+        "Aberto a oportunidades e conversas sobre desenvolvimento fullstack e produto.",
       emailLabel: "E-mail direto",
     },
     footer: {
-      role: "Desenvolvedor com foco em Backend",
+      role: "Desenvolvimento Fullstack & Agentes de IA",
     },
   },
   en: {
@@ -168,11 +168,11 @@ export const translations: Record<Locale, SiteTranslations> = {
     ogLocale: "en_US",
     path: "/en/",
     meta: {
-      title: "Henrique Freitas | Backend-Focused Developer",
+      title: "Henrique Freitas | Fullstack & AI Agents",
       description:
-        "Portfolio of Henrique Freitas, a Systems Analysis and Development student focused on backend development with TypeScript, Node.js, and NestJS.",
+        "Portfolio of Henrique Freitas. Fullstack development, software architecture, databases, and digital products built with AI agents.",
       ogImage: OG_IMAGE_URL,
-      ogImageAlt: "Henrique Freitas — Backend-Focused Developer",
+      ogImageAlt: "Monochrome portrait of Henrique Freitas with his name beside it",
     },
     a11y: {
       skipToMain: "Skip to main content",
@@ -208,7 +208,7 @@ export const translations: Record<Locale, SiteTranslations> = {
     about: {
       title: "About",
       paragraphs: [
-        "Systems Analysis and Development student focused on backend software engineering. Interested in systems architecture, databases, and building digital products from conception to delivery.",
+        "Systems Analysis and Development student focused on fullstack development and building software with AI agents. I design and ship digital products end to end, combining systems architecture, databases, and real interfaces.",
         "Before that, I worked in technical support for an internet provider, diagnosing and resolving connectivity issues both remotely and on-site. That routine taught me to investigate root causes systematically before jumping to conclusions, which guides how I build and debug software today.",
       ],
       downloadCv: "Download CV (PDF)",
@@ -218,11 +218,11 @@ export const translations: Record<Locale, SiteTranslations> = {
     contact: {
       title: "Contact",
       description:
-        "Open to opportunities and conversations about backend and product development.",
+        "Open to opportunities and conversations about fullstack and product development.",
       emailLabel: "Direct email",
     },
     footer: {
-      role: "Backend-Focused Developer",
+      role: "Fullstack Development & AI Agents",
     },
   },
 };

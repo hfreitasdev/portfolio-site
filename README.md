@@ -1,6 +1,6 @@
 # Henrique Freitas — Portfolio
 
-Personal portfolio presenting my backend-focused software engineering background, real projects, core stack, and contact channels. Live at [henriquefreitas.tech](https://henriquefreitas.tech).
+Personal portfolio presenting my work in fullstack development and AI agent workflows, real projects, core stack, and contact channels. Live at [henriquefreitas.tech](https://henriquefreitas.tech).
 
 ## Stack & Architecture
 

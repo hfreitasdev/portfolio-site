@@ -43,7 +43,7 @@ export const projects: readonly ProjectItem[] = [
         eyebrow: "PROJETO EM DESTAQUE",
         status: "Em desenvolvimento",
         description:
-          "Plataforma autoral de aprendizagem de programação, com cursos, lições em Markdown e prática de código voltados inicialmente ao desenvolvimento backend.",
+          "Plataforma autoral fullstack de aprendizagem de programação que organiza cursos e lições em Markdown e oferece prática de código em uma interface web.",
         alt: "Interface real do BunkerCode exibindo uma lição do Módulo 00 com exemplo de código JavaScript em tema escuro",
         stackLine: "Monorepo PNPM · TypeScript · React · Node.js · NestJS",
         primaryCtaLabel: "Conhecer projeto",
@@ -52,7 +52,7 @@ export const projects: readonly ProjectItem[] = [
         eyebrow: "FEATURED PROJECT",
         status: "In Development",
         description:
-          "Self-authored programming learning platform featuring courses, Markdown lessons, and hands-on code practice initially focused on backend development.",
+          "Self-authored fullstack platform for learning to code that organizes courses and Markdown lessons and offers hands-on coding practice in a web interface.",
         alt: "Real BunkerCode interface showing a Module 00 lesson with a JavaScript code example in dark mode",
         stackLine: "PNPM Monorepo · TypeScript · React · Node.js · NestJS",
         primaryCtaLabel: "Explore Project",

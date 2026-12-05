@@ -12,7 +12,7 @@ export const heroQA: Record<Locale, readonly HeroQAItem[]> = {
       id: "what-i-do",
       question: "O que você faz?",
       answer:
-        "Meu foco é Backend. Mas no fim do dia, se a arquitetura falha, o banco não responde ou a interface quebra, o 'resto do produto' vira meu problema.",
+        "Dizem que eu devia escolher entre front e back. Mas no fim do dia, se a arquitetura falha, o banco não responde ou a interface quebra, o 'resto do produto' vira meu problema.",
     },
     {
       id: "current-stage",
@@ -43,7 +43,7 @@ export const heroQA: Record<Locale, readonly HeroQAItem[]> = {
       id: "what-i-do",
       question: "What do you do?",
       answer:
-        "My focus is backend. Still, at the end of the day, if the architecture fails, the database stops responding, or the UI breaks, the 'rest of the product' becomes my problem.",
+        "People say I should pick between front and back. But at the end of the day, if the architecture fails, the database stops responding, or the UI breaks, the 'rest of the product' becomes my problem.",
     },
     {
       id: "current-stage",
